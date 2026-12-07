@@ -1,3 +1,55 @@
 [build-system]
-requires = ["setuptools", "wheel"]
+requires = ["setuptools>=77.0.0", "packaging>=24.2"]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "gen_py_tool"
+version = "1.4.3"
+description = "Python package for generation of Clean Architecture Python tool setup"
+readme = { file = "README.md", content-type = "text/markdown" }
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [
+    { name = "Vladimir Roncevic", email = "elektron.ronca@gmail.com" }
+]
+keywords = [
+    "setup",
+    "python",
+    "install",
+    "tool",
+    "generator",
+    "clean-architecture",
+]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "ats-utilities",
+]
+
+[project.urls]
+Homepage = "https://vroncevic.github.io/gen_py_tool"
+Repository = "https://github.com/vroncevic/gen_py_tool"
+
+[dependency-groups]
+dev = [
+    "build",
+    "coverage",
+    "pylint",
+]
+docs = [
+    "sphinx",
+]
+
+[tool.setuptools.packages.find]
+include = ["gen_py_tool*"]
+exclude = ["tests*"]
+
+[tool.setuptools.package-data]
+gen_py_tool = ["**/*"]
+
+[tool.setuptools.exclude-package-data]
+gen_py_tool = ["*.editorconfig", "**/*.editorconfig", "*.pyc", "**/*.pyc", "*.pyo", "**/*.pyo"]

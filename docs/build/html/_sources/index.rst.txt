@@ -63,9 +63,7 @@ To install **gen_py_tool** type the following
     # python3
     wget https://bootstrap.pypa.io/get-pip.py
     python3 get-pip.py
-    python3 -m pip install --upgrade setuptools
-    python3 -m pip install --upgrade pip
-    python3 -m pip install --upgrade build
+    python3 -m pip install --upgrade pip setuptools packaging build
     pip3 install -r requirements.txt
     python3 -m build --no-isolation --wheel
     pip3 install ./dist/gen_py_tool-*-py3-none-any.whl
@@ -206,7 +204,7 @@ More documentation and info at
 📄 Copyright and licence
 -------------------------
 
-Copyright (C) 2021 - 2026 by `vroncevic.github.io/gen_py_tool <https://vroncevic.github.io/gen_py_tool>`_
+Copyright (C) 2021 - 2027 by `vroncevic.github.io/gen_py_tool <https://vroncevic.github.io/gen_py_tool>`_
 
 **gen_py_tool** is free software; you can redistribute it and/or modify
 it under the same terms as Python itself, either Python version 3.x or,
