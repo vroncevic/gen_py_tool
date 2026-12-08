@@ -4,7 +4,7 @@
 Module
     validator_test.py
 Copyright
-    Copyright (C) 2021 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2021 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     gen_py_tool is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -25,7 +25,8 @@ from unittest import TestCase, main
 from unittest.mock import Mock
 
 from ats_utilities.base.setup.bundle import BaseBundle
-from ats_utilities.exceptions import ATSTypeError, ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 
 from gen_py_tool.core.service.iservice import IService
 from gen_py_tool.core.service.isubprocessor import ISubProcessor
@@ -34,10 +35,10 @@ from gen_py_tool.setup.bundle import GenPyToolBundle
 from gen_py_tool.setup.validator import GenPyToolBundleValidator
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = 'Copyright (C) 2021 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>'
+__copyright__ = 'Copyright (C) 2021 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/gen_py_tool/blob/dev/LICENSE'
-__version__ = '1.4.2'
+__version__ = '1.4.3'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'

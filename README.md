@@ -19,7 +19,6 @@ other information that should be provided before the modules are installed.
 - [🚀 Installation](#-installation)
     - [Install using pip](#install-using-pip)
     - [Install using build](#install-using-build)
-    - [Install using py setup](#install-using-py-setup)
     - [Install using docker](#install-using-docker)
 - [📦 Dependencies](#-dependencies)
 - [📁 Tool structure](#-tool-structure)
@@ -40,10 +39,9 @@ Used next development environment
 
 [![gen_py_tool python3 build](https://github.com/vroncevic/gen_py_tool/actions/workflows/gen_py_tool_python3_build.yml/badge.svg)](https://github.com/vroncevic/gen_py_tool/actions/workflows/gen_py_tool_python3_build.yml)
 
-Currently there are four ways to install package
+Currently there are three ways to install package
 * Install process based on using pip mechanism
 * Install process based on build mechanism
-* Install process based on setup.py mechanism
 * Install process based on docker mechanism
 
 ##### Install using pip
@@ -69,28 +67,11 @@ cd gen_py_tool-x.y.z/
 # python3
 wget https://bootstrap.pypa.io/get-pip.py
 python3 get-pip.py
-python3 -m pip install --upgrade setuptools
-python3 -m pip install --upgrade pip
-python3 -m pip install --upgrade build
+python3 -m pip install --upgrade pip setuptools packaging build
 pip3 install -r requirements.txt
 python3 -m build --no-isolation --wheel
 pip3 install ./dist/gen_py_tool-*-py3-none-any.whl
 rm -f get-pip.py
-```
-
-##### Install using py setup
-
-Navigate to **[release page](https://github.com/vroncevic/gen_py_tool/releases)** download and extract release archive.
-
-To install **gen_py_tool** locate and run setup.py with arguments
-
-```bash
-tar xvzf gen_py_tool-x.y.z.tar.gz
-cd gen_py_tool-x.y.z
-# python3
-pip3 install -r requirements.txt
-python3 setup.py install_lib
-python3 setup.py install_egg_info
 ```
 
 ##### Install using docker
@@ -196,21 +177,21 @@ Tool structure
 | `gen_py_tool/core/service/engine.py` | 34 | 0 | 100%|
 | `gen_py_tool/core/service/iservice.py` | 14 | 0 | 100%|
 | `gen_py_tool/core/service/isubprocessor.py` | 14 | 0 | 100%|
-| `gen_py_tool/engine.py` | 57 | 0 | 100%|
+| `gen_py_tool/engine.py` | 58 | 0 | 100%|
 | `gen_py_tool/infrastructure/__init__.py` | 9 | 0 | 100%|
 | `gen_py_tool/infrastructure/cli/__init__.py` | 9 | 0 | 100%|
-| `gen_py_tool/infrastructure/cli/engine.py` | 43 | 0 | 100%|
+| `gen_py_tool/infrastructure/cli/engine.py` | 45 | 0 | 100%|
 | `gen_py_tool/infrastructure/cli/icli.py` | 16 | 0 | 100%|
 | `gen_py_tool/infrastructure/cli/setup/__init__.py` | 9 | 0 | 100%|
 | `gen_py_tool/infrastructure/cli/setup/bundle.py` | 23 | 0 | 100%|
-| `gen_py_tool/infrastructure/cli/setup/dep_validator.py` | 33 | 0 | 100%|
+| `gen_py_tool/infrastructure/cli/setup/dep_validator.py` | 34 | 0 | 100%|
 | `gen_py_tool/infrastructure/cli/setup/dependencies.py` | 19 | 0 | 100%|
 | `gen_py_tool/infrastructure/cli/setup/factory.py` | 29 | 0 | 100%|
 | `gen_py_tool/infrastructure/cli/setup/keys.py` | 26 | 0 | 100%|
-| `gen_py_tool/infrastructure/cli/setup/opt_validator.py` | 33 | 0 | 100%|
+| `gen_py_tool/infrastructure/cli/setup/opt_validator.py` | 34 | 0 | 100%|
 | `gen_py_tool/infrastructure/cli/setup/options.py` | 17 | 0 | 100%|
 | `gen_py_tool/infrastructure/cli/setup/registry.py` | 24 | 0 | 100%|
-| `gen_py_tool/infrastructure/cli/setup/validator.py` | 35 | 0 | 100%|
+| `gen_py_tool/infrastructure/cli/setup/validator.py` | 36 | 0 | 100%|
 | `gen_py_tool/infrastructure/command/__init__.py` | 9 | 0 | 100%|
 | `gen_py_tool/infrastructure/command/bundle.py` | 19 | 0 | 100%|
 | `gen_py_tool/infrastructure/command/definition.py` | 29 | 0 | 100%|
@@ -220,15 +201,15 @@ Tool structure
 | `gen_py_tool/infrastructure/subprocessor.py` | 62 | 0 | 100%|
 | `gen_py_tool/setup/__init__.py` | 9 | 0 | 100%|
 | `gen_py_tool/setup/bundle.py` | 25 | 0 | 100%|
-| `gen_py_tool/setup/dep_validator.py` | 33 | 0 | 100%|
+| `gen_py_tool/setup/dep_validator.py` | 34 | 0 | 100%|
 | `gen_py_tool/setup/dependencies.py` | 21 | 0 | 100%|
 | `gen_py_tool/setup/factory.py` | 45 | 0 | 100%|
 | `gen_py_tool/setup/keys.py` | 27 | 0 | 100%|
-| `gen_py_tool/setup/opt_validator.py` | 33 | 0 | 100%|
+| `gen_py_tool/setup/opt_validator.py` | 34 | 0 | 100%|
 | `gen_py_tool/setup/options.py` | 12 | 0 | 100%|
 | `gen_py_tool/setup/registry.py` | 24 | 0 | 100%|
-| `gen_py_tool/setup/validator.py` | 38 | 0 | 100%|
-| **Total** | 948 | 0 | 100% |
+| `gen_py_tool/setup/validator.py` | 39 | 0 | 100%|
+| **Total** | 957 | 0 | 100% |
 
 </details>
 
@@ -276,7 +257,7 @@ More documentation and info at
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0) [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
-Copyright (C) 2021 - 2026 by [vroncevic.github.io/gen_py_tool](https://vroncevic.github.io/gen_py_tool)
+Copyright (C) 2021 - 2027 by [vroncevic.github.io/gen_py_tool](https://vroncevic.github.io/gen_py_tool)
 
 **gen_py_tool** is free software; you can redistribute it and/or modify
 it under the same terms as Python itself, either Python version 3.x or,
